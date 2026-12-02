@@ -16,7 +16,7 @@ const CalculatoraCusto = () => {
     const [tempoImpressao, setTempoImpressao] = useState("");
     const [consumoEnergia, setConsumoEnergia] = useState("");
     const [precoKwh, setPrecoKwh] = useState("");
-
+    
     const [manutencao, setManutencao] = useState("");
     const [maoDeObra, setMaoDeObra] = useState("");
     const [perdaMaterial, setPerdaMaterial] = useState("");
@@ -254,6 +254,7 @@ const CalculatoraCusto = () => {
 
             {resultado !== null && (
                 <CuboResultaCusto
+                    custoMaterial={Number(custoMaterial)}
                     custoFilamento={resultado.custoFilamento}
                     pesofilamento={resultado.pesofilamento}
                     custoEnergia={resultado.custoEnergia}

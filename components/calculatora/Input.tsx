@@ -43,7 +43,7 @@ export default function Input({
                 placeholder={placeholder}
                 onChange={(e) => onChange(e.target.value)}
                 className={`
-                    border rounded-md p-2 outline-none
+                    border rounded-md p-1 outline-none
                     focus:ring-2
                     ${error
                         ? "border-red-500 focus:ring-red-300"
