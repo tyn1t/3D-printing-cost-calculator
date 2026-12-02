@@ -61,7 +61,7 @@ export const CuboResultaCusto = ({
 
                 <div className="flex justify-between">
                     <span>peso filamento em Grama:</span>
-                    <strong>{moeda(pesofilamento)}</strong>
+                    <strong>{pesofilamento} g</strong>
                 </div>
 
                 <div className="flex justify-between">
@@ -123,7 +123,7 @@ export const CuboResultaCusto = ({
 
             </div>
 
-            <div>
+            <div >
                 <p className="gap-4 my-4">
                     <span className="text-red-400 mr-5">PDF</span>
 

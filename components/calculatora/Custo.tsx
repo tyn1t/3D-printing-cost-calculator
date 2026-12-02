@@ -253,23 +253,22 @@ const CalculatoraCusto = () => {
             </div>
 
             {resultado !== null && (
-                <div>
-                    <CuboResultaCusto
-                        custoFilamento={resultado.custoFilamento}
-                        pesofilamento={resultado.pesofilamento}
-                        custoEnergia={resultado.custoEnergia}
-                        custoPorGrama={resultado.custoPorGrama}
-                        custoTotal={resultado.custoTotal}
-                        custoPerda={resultado.custoPerda}
-                        valorTaxa={resultado.valorTaxa}
-                        precoVenda={resultado.precoVenda}
-                        lucroLiquido={resultado.lucroLiquido}
-                        tempoImpressao={resultado.tempoImpressao}
-                        margemLucro={resultado.margemLucro}
-                        GeraPDF={geraPdf}
-                    />
+                <CuboResultaCusto
+                    custoFilamento={resultado.custoFilamento}
+                    pesofilamento={resultado.pesofilamento}
+                    custoEnergia={resultado.custoEnergia}
+                    custoPorGrama={resultado.custoPorGrama}
+                    custoTotal={resultado.custoTotal}
+                    custoPerda={resultado.custoPerda}
+                    valorTaxa={resultado.valorTaxa}
+                    precoVenda={resultado.precoVenda}
+                    lucroLiquido={resultado.lucroLiquido}
+                    tempoImpressao={resultado.tempoImpressao}
+                    margemLucro={resultado.margemLucro}
+                    GeraPDF={geraPdf}
+                />
                     
-                </div>
+               
             )}
 
         </div>

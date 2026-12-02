@@ -4,6 +4,10 @@ import "./globals.css";
 
 import Headers from "../components/Headers";
 
+
+import { Analytics } from "@vercel/analytics/next"
+
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -26,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full  flex flex-col">
+        <Analytics />
         <Headers />
         {children}
       </body>
