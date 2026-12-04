@@ -3,6 +3,7 @@
 import { gerarPDF } from "./GeraPdf";
 
 interface ResulterCustoProps {
+    nomeProjeto: string;
     custoMaterial: number;  
     custoFilamento: number;
     pesofilamento: number;
@@ -19,6 +20,7 @@ interface ResulterCustoProps {
 }
 
 export const CuboResultaCusto = ({
+    nomeProjeto,
     custoMaterial,
     custoFilamento,
     pesofilamento,
@@ -42,7 +44,7 @@ export const CuboResultaCusto = ({
     
 
     return (
-        <div className="bg-gray-100 mt-4 rounded-md shadow-md p-4 w-full md:w-1/2">
+        <div id="result" className="bg-gray-100 mt-4 rounded-md shadow-md p-4 w-full md:w-1/2 mx-auto ">
 
             <h2 className="text-xl font-bold mb-4">
                 Resultado da Impressão 3D
@@ -54,8 +56,13 @@ export const CuboResultaCusto = ({
                 <h3 className="font-bold text-lg">
                     Custos de produção
                 </h3>
+                
+                <div className="flex justify-start gap-2">
+                    <span>Nome do projeto:</span>
+                    <strong>{nomeProjeto}</strong>
+                </div>
 
-                 <div className="flex justify-between">
+                <div className="flex justify-between">
                     <span>custoMaterial:</span>
                     <strong>{moeda(custoMaterial)}</strong>
                 </div>

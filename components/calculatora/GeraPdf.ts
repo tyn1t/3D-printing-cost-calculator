@@ -2,6 +2,8 @@
 import { jsPDF } from "jspdf";
 
 interface ResultadoPDF {
+    nomeProjeto: string;
+    custoMaterial: number;
     custoFilamento: number;
     custoPorGrama: number;
     custoPerda: number;
@@ -31,34 +33,40 @@ export function gerarPDF(resultado: ResultadoPDF) {
 
     pdf.text("CUSTOS DE PRODUCAO", 20, 40);
 
+    pdf.text(`Nome do Projeto: ${resultado.nomeProjeto}`, 20, 50);
     pdf.text(
-        `Custo do filamento: ${moeda(resultado.custoFilamento)}`,
-        20, 50
-    );
-
-    pdf.text(
-        `Custo por grama: ${moeda(resultado.custoPorGrama)}`,
+        `Custo Material: ${moeda(resultado.custoMaterial)}`,
         20, 60
     );
 
     pdf.text(
-        `Perda de material: ${moeda(resultado.custoPerda)}`,
+        `Custo do filamento: ${moeda(resultado.custoFilamento)}`,
         20, 70
     );
 
     pdf.text(
-        `Energia eletrica: ${moeda(resultado.custoEnergia)}`,
+        `Custo por grama: ${moeda(resultado.custoPorGrama)}`,
         20, 80
     );
 
     pdf.text(
-        `Tempo de impressao: ${resultado.tempoImpressao} horas`,
+        `Perda de material: ${moeda(resultado.custoPerda)}`,
         20, 90
     );
 
     pdf.text(
+        `Energia eletrica: ${moeda(resultado.custoEnergia)}`,
+        20, 100
+    );
+
+    pdf.text(
+        `Tempo de impressao: ${resultado.tempoImpressao} horas`,
+        20,105
+    );
+
+    pdf.text(
         `Custo total: ${moeda(resultado.custoTotal)}`,
-        20, 105
+        20, 110
     );
 
     pdf.text("RESULTADO DA VENDA", 20, 125);

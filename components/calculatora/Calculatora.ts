@@ -1,5 +1,6 @@
 
 interface Calculatora {
+    nomeProjeto: string;
     custoMaterial: number;
     pesofilamento: number;
     pesoUtilizado: number;
@@ -16,6 +17,7 @@ interface Calculatora {
 export const calculatora = (props: Calculatora) => {
 
     const {
+        nomeProjeto,
         custoMaterial,
         pesofilamento,
         pesoUtilizado,
@@ -28,7 +30,7 @@ export const calculatora = (props: Calculatora) => {
         taxaMarketplace,
         margemLucro
     } = props;
-
+    
     // 1. Custo do filamento por grama
     const custoPorGrama = custoMaterial / pesofilamento;
 
@@ -63,6 +65,8 @@ export const calculatora = (props: Calculatora) => {
     const lucroLiquido = precoVenda - valorTaxa - custoTotal;
 
     return {
+        nomeProjeto,
+        custoMaterial,
         custoPorGrama,
         custoFilamento,
         pesofilamento,
